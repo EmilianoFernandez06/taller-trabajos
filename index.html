@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis trabajos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/estilos.css">
+  <link rel="stylesheet" href="CSS/historial.css">
+</head>
+<body>
+  <header>
+    <h1>Mis trabajos</h1>
+    <p id="resumen"></p>
+  </header>
+
+  <main>
+    <nav class="pestanas">
+      <button id="pestana-trabajos" class="pestana activa">Trabajos</button>
+      <button id="pestana-historial" class="pestana">Historial</button>
+    </nav>
+
+    <p id="aviso-copia" class="aviso-copia" hidden></p>
+
+    <!-- ===== VISTA 1: trabajos activos ===== -->
+    <div id="vista-trabajos">
+      <button id="btn-nuevo" class="boton-grande">+ Nuevo trabajo</button>
+
+      <!-- Formulario: está oculto hasta que se toca "Nuevo trabajo" -->
+      <form id="formulario" hidden>
+        <label>Clienta
+          <input id="clienta" type="text" list="lista-clientas" required autocomplete="off">
+          <datalist id="lista-clientas"></datalist>
+        </label>
+        <label>Qué hay que hacer
+          <input id="trabajo" type="text" required autocomplete="off" placeholder="Ej: acortar pantalón">
+        </label>
+        <label>Precio final ($)
+          <input id="precio" type="number" min="0" inputmode="numeric" required>
+        </label>
+        <label>Fecha de entrega
+          <input id="fechaEntrega" type="date" required>
+        </label>
+        <label>Prioridad
+          <select id="prioridad">
+            <option value="alta">Alta</option>
+            <option value="media" selected>Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </label>
+        <label>Nota (opcional)
+          <input id="nota" type="text" autocomplete="off" placeholder="Ej: falta planchar">
+        </label>
+        <div class="fila">
+          <button type="submit" class="boton-grande">Guardar</button>
+          <button type="button" id="btn-cancelar" class="boton-secundario">Cancelar</button>
+        </div>
+      </form>
+
+      <section>
+        <h2>Por hacer</h2>
+        <div id="lista-pendientes"></div>
+      </section>
+
+      <section>
+        <h2>Listos para retirar</h2>
+        <div id="lista-listos"></div>
+      </section>
+    </div>
+
+    <!-- ===== VISTA 2: historial de entregados ===== -->
+    <div id="vista-historial" hidden>
+      <h2>Trabajos entregados</h2>
+
+      <div class="filtros">
+        <label>Clienta
+          <select id="filtro-clienta"></select>
+        </label>
+        <label>Mes de entrega
+          <input id="filtro-mes" type="month">
+        </label>
+        <button id="btn-limpiar" class="boton-secundario">Quitar filtros</button>
+      </div>
+
+      <p id="total-historial" class="total-historial"></p>
+      <div id="lista-historial"></div>
+    </div>
+
+    <section class="copia">
+      <h2>Copia de seguridad</h2>
+      <p>Mandate la copia a tu WhatsApp (a tu propio chat) o a tu mail. Así, si cambiás de celular, no perdés nada. Conviene hacerla una vez por mes.</p>
+      <div class="fila">
+        <button id="btn-exportar" class="boton-secundario">Guardar copia</button>
+        <label class="boton-secundario" for="archivo-importar">Restaurar copia</label>
+        <input id="archivo-importar" type="file" accept=".txt,.json,text/plain,application/json" hidden>
+      </div>
+    </section>
+    
+  </main>
+
+  <script src="JAVASCRPT/app.js"></script>
+</body>
+</html>

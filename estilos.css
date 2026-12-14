@@ -1,0 +1,87 @@
+/* Pensado para celular: letra grande y botones fáciles de tocar */
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 18px;
+  margin: 0;
+  background: #F2F4EF;
+  color: #2A302B;
+  line-height: 1.4;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+header {
+  background: #4F6F5A;
+  color: white;
+  padding: 16px;
+}
+header h1 { margin: 0; font-size: 24px; }
+#resumen { margin: 6px 0 0; font-size: 16px; }
+
+main { padding: 16px; max-width: 600px; margin: 0 auto; }
+h2 { font-size: 20px; margin: 24px 0 8px; }
+
+button, input, select {
+  font-family: inherit;
+}
+
+button, .boton-grande, .boton-secundario {
+  font-size: 18px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.boton-grande { width: 100%; background: #4F6F5A; color: white; }
+.boton-secundario {
+  background: #E3D9DD; color: #4A2F3A;
+  display: inline-block; text-align: center;
+}
+
+form {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+form label { display: block; margin-bottom: 12px; font-weight: 600; }
+input, select {
+  display: block;
+  width: 100%;
+  font-size: 18px;
+  padding: 12px;
+  margin-top: 4px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+}
+
+.fila { display: flex; gap: 8px; }
+.fila > * { flex: 1; }
+
+/* Tarjeta de cada trabajo */
+.tarjeta {
+  background: white;
+  border-left: 8px solid #999;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.tarjeta.rojo { border-left-color: #D0564B; }
+.tarjeta.amarillo { border-left-color: #E6B450; }
+.tarjeta.verde { border-left-color: #7FA66B; }
+.tarjeta.listo { border-left-color: #7B8FB5; }
+
+.tarjeta h3 { margin: 0 0 4px; font-size: 19px; }
+.tarjeta p { margin: 2px 0; }
+.detalle { color: #5F6B62; font-size: 16px; }
+.tarjeta .fila { margin-top: 10px; }
+.tarjeta button { padding: 10px; font-size: 16px; }
+.avanzar { background: #7FA66B; color: #1F2A22; }
+.borrar { background: #eee; color: #a33; flex: 0 0 auto; }
+
+.vacio { color: #5F6B62; font-style: italic; }
+.copia p { font-size: 16px; color: #5F6B62; }

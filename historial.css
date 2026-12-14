@@ -1,0 +1,49 @@
+/* Estilos de las pestañas y del historial.
+   Los colores siguen la paleta 3 (salvia y rosa). */
+
+/* Para que "hidden" siempre oculte, aunque otra regla defina display */
+[hidden] { display: none !important; }
+
+/* ----- Pestañas ----- */
+.pestanas { display: flex; gap: 8px; margin-bottom: 16px; }
+.pestana {
+  flex: 1;
+  background: #E3D9DD;
+  color: #4A2F3A;
+}
+.pestana.activa {
+  background: #4F6F5A;
+  color: white;
+}
+
+/* ----- Filtros del historial ----- */
+.filtros {
+  background: #FFFFFF;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.filtros label { display: block; margin-bottom: 12px; font-weight: 600; }
+.filtros .boton-secundario { width: 100%; }
+
+.total-historial {
+  font-weight: 700;
+  background: #E3D9DD;
+  color: #4A2F3A;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* ----- Tarjeta de un trabajo entregado ----- */
+.tarjeta.entregado { border-left-color: #9AA89E; }
+.reactivar { background: #E3D9DD; color: #4A2F3A; }
+
+/* ----- Aviso de copia de seguridad ----- */
+.aviso-copia {
+  background: #F6E7C1;
+  color: #5A4410;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 0 0 16px;
+}
